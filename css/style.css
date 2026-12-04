@@ -338,8 +338,16 @@ a { color: inherit; }
 .tip p { font-size: 16px; line-height: 1.5; }
 
 /* From the mirrors */
-.photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.photos .placeholder { height: 540px; }
+.photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+/* Square tiles: transparent handwriting PNGs sit on a pale mirror-gray surface */
+.photos .mirror {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: #ececea;
+  padding: clamp(16px, 2.4vw, 32px);
+}
 .swipe-hint { display: none; }
 
 /* Take action */
@@ -453,7 +461,7 @@ a { color: inherit; }
 }
 .about .section-title { grid-column: 1 / -1; }
 .about-side { display: flex; flex-direction: column; }
-.about-side .placeholder { flex: 1; min-height: 420px; }
+.about-side .installation { width: 100%; height: auto; }
 .about-text { display: flex; flex-direction: column; gap: 24px; }
 .about-text .credit { font-size: 18px; line-height: 1.5; }
 
@@ -589,6 +597,7 @@ a { color: inherit; }
   .hero h1 { line-height: 0.8; }
   .hero .subtitle { line-height: 1.05; padding-bottom: 20px; }
   .hero-intro { flex-direction: column; align-items: stretch; gap: 20px; }
+  .hero-intro .intro { flex: none; }
   .hero-intro .btn { text-align: center; }
   .hero-image { height: 500px; }
 
@@ -662,7 +671,7 @@ a { color: inherit; }
     scroll-snap-type: x mandatory;
     padding-right: var(--gutter);
   }
-  .photos .placeholder { flex: 0 0 290px; height: 380px; scroll-snap-align: start; }
+  .photos .mirror { flex: 0 0 290px; width: 290px; scroll-snap-align: start; }
 
   /* Take action */
   .action { grid-template-columns: 1fr; gap: 28px; }
@@ -693,7 +702,6 @@ a { color: inherit; }
 
   /* About */
   .about { grid-template-columns: 1fr; gap: 20px; }
-  .about-side .placeholder { flex: none; min-height: 0; height: 300px; }
   .about-text .credit { font-size: 16px; }
 
   /* Footer */
